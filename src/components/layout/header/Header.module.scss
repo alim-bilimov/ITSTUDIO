@@ -1,6 +1,4 @@
 .Header {
-  margin-top: -50px;
-
   .content {
     position: relative;
     display: flex;
@@ -11,8 +9,8 @@
     .logo {
       .logo_img {
         width: 200px;
-        height: 200px;
-        object-fit: contain;
+        height: 90px;
+        object-fit: cover;
       }
     }
 

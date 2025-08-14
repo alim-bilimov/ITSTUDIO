@@ -43,22 +43,22 @@ export default function Header() {
           </button>
 
           <nav className={`${scss.menu} ${isOpen ? scss.menuActive : ""}`}>
-            <a className={scss.link} href="#">
-              Главная
-            </a>
-            <a className={scss.link} href="#">
-              О компании
-            </a>
-            <a className={scss.link} href="#">
-              Услуги
-            </a>
-            <a className={scss.link} href="#">
-              Проекты
-            </a>
-            <a className={scss.link} href="#">
-              <Image src={call_img} alt="" width={30} height={30} />
-              Контакты
-            </a>
+              <a className={scss.link} href="#">
+                Главная
+              </a>
+              <a className={scss.link} href="#">
+                О компании
+              </a>
+              <a className={scss.link} href="#">
+                Услуги
+              </a>
+              <a className={scss.link} href="#">
+                Проекты
+              </a>
+              <a className={scss.link} href="#">
+                <Image src={call_img} alt="" width={30} height={30} />
+                Контакты
+              </a>
           </nav>
 
           <button className={scss.header_btn}>Связаться с нами</button>
