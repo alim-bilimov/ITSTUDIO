@@ -1,7 +1,7 @@
 import React, { FC, ReactNode } from "react";
 import Header from "./header/Header";
 import Footer from "./footer/Footer";
-import scss from "./Layout.module.scss";
+import scss from "./LayoutPage.module.scss";
 
 interface LayoutPageProps {
   children: ReactNode;
