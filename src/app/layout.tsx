@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-inter", // опционально, если хочешь использовать как CSS-переменную
-  display: "swap", // чтобы избежать FOIT
-  weight: ["400", "500", "600", "700"], // нужные тебе веса
+  variable: "--font-inter", 
+  display: "swap", 
+  weight: ["400", "500", "600", "700"], 
 });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
