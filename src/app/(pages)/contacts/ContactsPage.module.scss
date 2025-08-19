@@ -1,7 +1,131 @@
 .ContactsPage {
-  .content {
-    h1 {
+  padding: 60px 0;
+
+  .title {
+    color: white;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: clamp(24px, 4vw, 36px);
+  }
+
+  .wrapper {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .left,
+  .right {
+    flex: 1;
+    min-width: 320px;
+    background: rgba(14, 14, 14, 1);
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .mapWrapper {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    aspect-ratio: 16/9;
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  }
+
+  .contactBlock {
+    margin-top: 20px;
+
+    .icons_box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+
+      h3,
+      p {
+        color: white;
+        font-size: 18px;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .switcher {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+
+    button {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
       color: white;
+      cursor: pointer;
+      transition: 0.2s;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    .active {
+      background: white;
+      color: black;
+      font-weight: 600;
+    }
+  }
+
+  .socials {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    h3 {
+      color: white;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    input,
+    textarea {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: white;
+      resize: none;
+
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #007aff;
+      border: none;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+
+      &:hover {
+        background: #005bb5;
+      }
     }
   }
 }
