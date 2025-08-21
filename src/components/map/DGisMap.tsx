@@ -1,6 +1,5 @@
 "use client";
 
-import Script from "next/script";
 import { useEffect, useRef } from "react";
 import styles from "./DGisMap.module.scss";
 
@@ -12,45 +11,79 @@ type Props = {
 
 declare global {
   interface Window {
-    DG: any; // говорим TypeScript, что window.DG существует
+    DG: any;
   }
 }
 
 export default function DGisMap({ lat, lng, zoom = 14 }: Props) {
-  const mapRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapInstanceRef = useRef<any>(null);
+  const markerRef = useRef<any>(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     const initMap = () => {
-      if (!window.DG || !mapRef.current) return;
+      if (!containerRef.current || !window.DG) return;
 
       window.DG.then(() => {
-        // проверяем, чтобы карту не создать дважды
-        if ((mapRef.current as any).mapInstance) return;
+        if (cancelled || !containerRef.current) return;
 
-        const map = window.DG.map(mapRef.current, {
+        // Если карта уже создана — просто обновим центр и маркер
+        if (mapInstanceRef.current) {
+          mapInstanceRef.current.setView([lat, lng], zoom);
+
+          if (markerRef.current) {
+            markerRef.current.setLatLng([lat, lng]);
+          } else {
+            markerRef.current = window.DG.marker([lat, lng])
+              .addTo(mapInstanceRef.current)
+              .bindPopup("Мы здесь");
+          }
+          return;
+        }
+
+        // Создаём карту первый раз
+        const map = window.DG.map(containerRef.current, {
           center: [lat, lng],
           zoom,
           zoomControl: true,
         });
 
-        window.DG.marker([lat, lng]).addTo(map).bindPopup("Мы здесь");
+        markerRef.current = window.DG.marker([lat, lng])
+          .addTo(map)
+          .bindPopup("Мы здесь");
 
-        // сохраняем ссылку на карту в DOM, чтобы не пересоздавать
-        (mapRef.current as any).mapInstance = map;
+        mapInstanceRef.current = map;
+
+        // пересчитать размер
+        setTimeout(() => map.invalidateSize(), 0);
       });
     };
 
     initMap();
+
+    // resize observer для адаптива
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined" && containerRef.current) {
+      ro = new ResizeObserver(() => {
+        if (mapInstanceRef.current) {
+          mapInstanceRef.current.invalidateSize();
+        }
+      });
+      ro.observe(containerRef.current);
+    }
+
+    return () => {
+      cancelled = true;
+      if (ro) ro.disconnect();
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
+      markerRef.current = null;
+    };
   }, [lat, lng, zoom]);
 
-  return (
-    <>
-      {/* Подключаем API 2ГИС с lazy загрузкой */}
-      <Script
-        src="https://maps.api.2gis.ru/2.0/loader.js?pkg=full&lazy=true"
-        strategy="afterInteractive"
-      />
-      <div ref={mapRef} className={styles.map} />
-    </>
-  );
+  return <div ref={containerRef} className={styles.map} />;
 }

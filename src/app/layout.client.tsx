@@ -1,13 +1,20 @@
 "use client";
 
-import { FC, ReactNode } from "react";
+import Script from "next/script";
 
-interface ILayoutClientProps {
-  children: ReactNode;
+export default function LayoutClient({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      {/* Подключаем DGis скрипт только на клиенте */}
+      <Script
+        src="https://maps.api.2gis.ru/2.0/loader.js"
+        strategy="afterInteractive"
+      />
+      {children}
+    </>
+  );
 }
-
-const LayoutClient: FC<ILayoutClientProps> = ({ children }) => {
-  return <div>{children}</div>;
-};
-
-export default LayoutClient;
