@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SubmitHandler, useForm } from "react-hook-form";
+import { SubmitHandler, useForm, Controller } from "react-hook-form";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 import scss from "./ContactsPage.module.scss";
 import DGisMap from "../../../components/map/DGisMap";
 import Image from "next/image";
@@ -30,38 +32,41 @@ export default function ContactsPage() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<FormData>();
 
-  const messageTG = (data: FormData) => {
-    return `📩 *Новая заявка с сайта*  
+  const messageTG = (data: FormData) =>
+    `📩 *Новая заявка с сайта*  
 
 👤 Имя: ${data.name}  
 📧 Почта: ${data.email}  
 📱 Контакт: ${data.phone}  
 💬 Сообщение:  
 ${data.message}`;
-  };
 
   const onSubmit: SubmitHandler<FormData> = async (data) => {
     try {
+      if (!TOKEN || !CHATID) return;
+
       await axios.post(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
         chat_id: CHATID,
-        parse_mode: "html",
+        parse_mode: "Markdown",
         text: messageTG(data),
       });
+
       reset();
       setIsModalOpen(true);
-    } catch (error) {}
+    } catch (error) {
+      console.error("Ошибка отправки в Telegram:", error);
+    }
   };
 
   useEffect(() => {
     if (isModalOpen) {
-      const timer = setTimeout(() => {
-        setIsModalOpen(false);
-      }, 1000);
+      const timer = setTimeout(() => setIsModalOpen(false), 3000);
       return () => clearTimeout(timer);
     }
   }, [isModalOpen]);
@@ -72,6 +77,7 @@ ${data.message}`;
         <h1 className={scss.title}>Наши контакты</h1>
 
         <div className={scss.wrapper}>
+          {/* Левый блок с картой и контактами */}
           <div className={scss.left}>
             <div className={scss.mapWrapper}>
               {mapType === "google" ? (
@@ -88,15 +94,15 @@ ${data.message}`;
 
             <div className={scss.contactBlock}>
               <div className={scss.icons_box}>
-                <Image src={img1} alt="" />
+                <Image src={img1} alt="Геоданные" />
                 <h3>Геоданные</h3>
               </div>
               <div className={scss.icons_box}>
-                <Image src={img2} alt="" />
+                <Image src={img2} alt="Адрес" />
                 <p>г.Бишкек, ул Орозбекова 6</p>
               </div>
               <div className={scss.icons_box}>
-                <Image src={img3} alt="" />
+                <Image src={img3} alt="График работы" />
                 <p>График работы: 10:00-20:00</p>
               </div>
             </div>
@@ -117,17 +123,19 @@ ${data.message}`;
             </div>
 
             <div className={scss.socials}>
-              <Image src={inst_logo} alt="" />
-              <Image src={telegram_logo} alt="" />
-              <Image src={whatsapp_logo} alt="" />
-              <Image src={linkedin_logo} alt="" />
+              <Image src={inst_logo} alt="Instagram" />
+              <Image src={telegram_logo} alt="Telegram" />
+              <Image src={whatsapp_logo} alt="WhatsApp" />
+              <Image src={linkedin_logo} alt="LinkedIn" />
             </div>
           </div>
 
+          {/* Правый блок с формой */}
           <div className={scss.right}>
             <form className={scss.form} onSubmit={handleSubmit(onSubmit)}>
               <h3>Оставьте свой номер и наши специалисты свяжутся с вами</h3>
 
+              {/* Имя */}
               <div className={scss.inputGroup}>
                 <input
                   {...register("name", {
@@ -142,6 +150,7 @@ ${data.message}`;
                 )}
               </div>
 
+              {/* Email */}
               <div className={scss.inputGroup}>
                 <input
                   {...register("email", {
@@ -160,24 +169,37 @@ ${data.message}`;
                 )}
               </div>
 
+              {/* Телефон */}
               <div className={scss.inputGroup}>
-                <input
-                  {...register("phone", {
+                <Controller
+                  name="phone"
+                  control={control}
+                  rules={{
                     required: "Введите номер телефона.",
-                    minLength: {
-                      value: 10,
-                      message: "Минимум 10 символов.",
-                    },
-                  })}
-                  type="tel"
-                  placeholder="Ваш номер"
-                  className={errors.phone ? scss.errorInput : ""}
+                    validate: (value) =>
+                      value && value.startsWith("+")
+                        ? true
+                        : "Номер должен начинаться с + и содержать код страны",
+                  }}
+                  render={({ field }) => (
+                    <PhoneInput
+                      {...field}
+                      defaultCountry="KG"
+                      international
+                      withCountryCallingCode
+                      placeholder="Введите номер"
+                      className={`${scss.inputCustom} ${
+                        errors.phone ? scss.errorInput : ""
+                      }`}
+                    />
+                  )}
                 />
                 {errors.phone && (
                   <p className={scss.errorMsg}>{errors.phone.message}</p>
                 )}
               </div>
 
+              {/* Сообщение */}
               <div className={scss.inputGroup}>
                 <textarea
                   {...register("message", {
@@ -199,6 +221,7 @@ ${data.message}`;
         </div>
       </div>
 
+      {/* Модальное окно */}
       {isModalOpen && (
         <div className={scss.modalOverlay}>
           <div className={scss.modal}>

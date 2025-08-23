@@ -7,6 +7,14 @@ import scss from "./Header.module.scss";
 import logo_img from "../../images/logo_img.png";
 import call_img from "../../images/Call_img.svg";
 
+const menuLinks = [
+  { href: "/", label: "Главная" },
+  { href: "/about", label: "О компании" },
+  { href: "/services", label: "Услуги" },
+  { href: "/projects", label: "Проекты" },
+  { href: "/contacts", label: "Контакты", icon: call_img },
+];
+
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -17,12 +25,23 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "auto";
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [isOpen]);
+
+  const handleLinkClick = () => {
+    setIsOpen(false);
+  };
+
   return (
     <header className={`${scss.Header} ${isVisible ? scss.visible : ""}`}>
       <div className="container">
         <div className={scss.content}>
           <div className={scss.logo}>
-            <Link href="/">
+            <Link href="/" onClick={handleLinkClick}>
               <Image
                 className={scss.logo_img}
                 src={logo_img}
@@ -45,22 +64,24 @@ export default function Header() {
           </button>
 
           <nav className={`${scss.menu} ${isOpen ? scss.menuActive : ""}`}>
-            <Link className={scss.link} href="/">
-              Главная
-            </Link>
-            <Link className={scss.link} href="/about">
-              О компании
-            </Link>
-            <Link className={scss.link} href="/services">
-              Услуги
-            </Link>
-            <Link className={scss.link} href="/projects">
-              Проекты
-            </Link>
-            <Link className={scss.link} href="/contacts">
-              <Image src={call_img} alt="Контакты" width={30} height={30} />
-              Контакты
-            </Link>
+            {menuLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={scss.link}
+                onClick={handleLinkClick}
+              >
+                {link.icon && (
+                  <Image
+                    src={link.icon}
+                    alt={link.label}
+                    width={30}
+                    height={30}
+                  />
+                )}
+                {link.label}
+              </Link>
+            ))}
           </nav>
 
           <button className={scss.header_btn}>Связаться с нами</button>
