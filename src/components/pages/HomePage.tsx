@@ -1,8 +1,9 @@
 "use client";
 import React from "react";
-import OurService from "./homeSections/OurService";
-import WhyUs from "./homeSections/WhyUs";
-import Hero from "./homeSections/Hero";
+import OurProjects from "./HomeSections/OurProjects";
+import Hero from "./HomeSections/Hero";
+import OurService from "./HomeSections/OurService";
+import WhyUs from "./HomeSections/WhyUs";
 
 export const HomePage = () => {
   return (
@@ -10,6 +11,7 @@ export const HomePage = () => {
       <Hero />
       <OurService />
       <WhyUs />
+      <OurProjects />
     </div>
   );
 };
