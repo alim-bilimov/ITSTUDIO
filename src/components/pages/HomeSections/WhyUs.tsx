@@ -1,11 +1,11 @@
 import React from "react";
 import scss from "./WhyUs.module.scss";
 import Image from "next/image";
-import underline from "@/../public/underline (1).svg";
-import whyUsBlock from "@/../public/whyUsBlock1.svg";
-import whyUsBlock2 from "@/../public/whyUsBlock2.svg";
-import whyUsBlock3 from "@/../public/whyUsBlock3.svg";
-import whyUsBlock4 from "@/../public/whyUsBlock4.svg";
+import underline from "@/components/images/underline (1).svg";
+import whyUsBlock from "@/components/images/whyUsBlock1.svg";
+import whyUsBlock2 from "@/components/images/whyUsBlock2.svg";
+import whyUsBlock3 from "@/components/images/whyUsBlock3.svg";
+import whyUsBlock4 from "@/components/images/whyUsBlock4.svg";
 
 const WhyUs = () => {
   return (

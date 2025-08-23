@@ -1,0 +1,35 @@
+.about_section {
+  height: 600px;
+  width: 100%;
+  background-attachment: fixed;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .about_content {
+    display: flex;
+    flex-direction: column;
+    // align-items: center;
+    width: 800px;
+    h1 {
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 40px;
+      font-weight: 600;
+      text-align: center;
+      margin: 25px 0;
+    }
+    h3 {
+      color: white;
+      text-transform: uppercase;
+      font-size: 20px;
+      font-weight: 500;
+    }
+    p {
+      color: white;
+      font-size: 22px;
+      //   text-align: center;
+      margin: 20px 0;
+    }
+  }
+}

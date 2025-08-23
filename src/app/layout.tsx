@@ -27,7 +27,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className}`}>
-        {/* Клиентский компонент */}
         <LayoutClient>
           <Layout>{children}</Layout>
         </LayoutClient>
