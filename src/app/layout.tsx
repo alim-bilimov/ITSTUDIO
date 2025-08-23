@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.scss";
 import LayoutClient from "./layout.client";
 import Layout from "@/components/layout/LayoutPage";
+import { Inter } from "next/font/google";
 
 export const metadata: Metadata = {
   title: "AityGraft Studio",
@@ -11,6 +12,13 @@ export const metadata: Metadata = {
   },
 };
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -18,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body className={`${inter.className}`}>
         {/* Клиентский компонент */}
         <LayoutClient>
           <Layout>{children}</Layout>
