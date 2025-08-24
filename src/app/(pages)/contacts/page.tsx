@@ -2,19 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { SubmitHandler, useForm, Controller } from "react-hook-form";
-import PhoneInput from "react-phone-number-input";
-import "react-phone-number-input/style.css";
 import scss from "./ContactsPage.module.scss";
 import DGisMap from "../../../components/map/DGisMap";
-import Image from "next/image";
 import axios from "axios";
-import img1 from "../../../components/images/Group.svg";
-import img2 from "../../../components/images/contact_img.svg";
-import img3 from "../../../components/images/watch.svg";
-import inst_logo from "../../../components/images/inst_img1.svg";
-import telegram_logo from "../../../components/images/telegram1_logo.svg";
-import whatsapp_logo from "../../../components/images/whatsapp1_logo.svg";
-import linkedin_logo from "../../../components/images/linkedin1_logo.svg";
+// Импорт иконок из react-icons
+import { FaMapMarkerAlt, FaEnvelope, FaClock, FaCheck } from "react-icons/fa";
+import { FiInstagram, FiSend } from "react-icons/fi";
+import { SiTelegram, SiWhatsapp, SiLinkedin } from "react-icons/si";
 
 type FormData = {
   name: string;
@@ -23,46 +17,95 @@ type FormData = {
   message: string;
 };
 
-///dsfds
+type MapType = "google" | "2gis";
+
+const PHONE_PREFIX = "+996";
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps?q=42.8746,74.5698&z=15&output=embed";
+const MAP_COORDINATES = { lat: 42.8746, lng: 74.5698, zoom: 15 };
 
 export default function ContactsPage() {
-  const [mapType, setMapType] = useState<"google" | "2gis">("google");
+  const [mapType, setMapType] = useState<MapType>("google");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const TOKEN = process.env.NEXT_PUBLIC_TG_BOT_TOKEN;
-  const CHATID = process.env.NEXT_PUBLIC_TG_CHAT_ID;
+  const CHAT_ID = process.env.NEXT_PUBLIC_TG_CHAT_ID;
 
   const {
     register,
-    control,
     handleSubmit,
     reset,
+    control,
     formState: { errors, isSubmitting },
-  } = useForm<FormData>();
+  } = useForm<FormData>({
+    defaultValues: { phone: PHONE_PREFIX },
+  });
 
-  const messageTG = (data: FormData) =>
-    `📩 *Новая заявка с сайта*  
+  const createTelegramMessage = (data: FormData): string => {
+    return `📩 *Новая заявка с сайта*  
 
 👤 Имя: ${data.name}  
 📧 Почта: ${data.email}  
 📱 Контакт: ${data.phone}  
 💬 Сообщение:  
 ${data.message}`;
+  };
 
-  const onSubmit: SubmitHandler<FormData> = async (data) => {
+  const handleFormSubmit: SubmitHandler<FormData> = async (data) => {
     try {
-      if (!TOKEN || !CHATID) return;
+      if (!TOKEN || !CHAT_ID) return;
 
       await axios.post(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
-        chat_id: CHATID,
+        chat_id: CHAT_ID,
         parse_mode: "Markdown",
-        text: messageTG(data),
+        text: createTelegramMessage(data),
       });
 
-      reset();
+      reset({
+        name: "",
+        email: "",
+        phone: PHONE_PREFIX,
+        message: "",
+      });
+
       setIsModalOpen(true);
     } catch (error) {
       console.error("Ошибка отправки в Telegram:", error);
+    }
+  };
+
+  const handlePhoneInputChange = (value: string): string => {
+    let digits = value.replace(/\D/g, "");
+    if (digits.startsWith("996")) digits = digits.slice(3);
+    digits = digits.slice(0, 9);
+    return PHONE_PREFIX + digits;
+  };
+
+  const lockCaretPosition = (element: HTMLInputElement): void => {
+    const start = element.selectionStart ?? 0;
+    const end = element.selectionEnd ?? 0;
+
+    if (start < PHONE_PREFIX.length || end < PHONE_PREFIX.length) {
+      element.setSelectionRange(PHONE_PREFIX.length, PHONE_PREFIX.length);
+    }
+  };
+
+  const handlePhoneKeyDown = (
+    event: React.KeyboardEvent<HTMLInputElement>
+  ): void => {
+    const element = event.currentTarget;
+    const position = element.selectionStart ?? 0;
+
+    if (
+      (event.key === "Backspace" && position <= PHONE_PREFIX.length) ||
+      (event.key === "Delete" && position < PHONE_PREFIX.length)
+    ) {
+      event.preventDefault();
+      lockCaretPosition(element);
+    }
+
+    if (event.key === "+" || (event.key.length === 1 && /\D/.test(event.key))) {
+      event.preventDefault();
     }
   };
 
@@ -79,32 +122,36 @@ ${data.message}`;
         <h1 className={scss.title}>Наши контакты</h1>
 
         <div className={scss.wrapper}>
-          {/* Левый блок с картой и контактами */}
+          {/* Левый блок с картой и контактной информацией */}
           <div className={scss.left}>
             <div className={scss.mapWrapper}>
               {mapType === "google" ? (
                 <iframe
-                  src="https://www.google.com/maps?q=42.8746,74.5698&z=15&output=embed"
+                  src={GOOGLE_MAPS_URL}
                   loading="lazy"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               ) : (
-                <DGisMap lat={42.8746} lng={74.5698} zoom={15} />
+                <DGisMap
+                  lat={MAP_COORDINATES.lat}
+                  lng={MAP_COORDINATES.lng}
+                  zoom={MAP_COORDINATES.zoom}
+                />
               )}
             </div>
 
             <div className={scss.contactBlock}>
               <div className={scss.icons_box}>
-                <Image src={img1} alt="Геоданные" />
+                <FaMapMarkerAlt className={scss.icon} />
                 <h3>Геоданные</h3>
               </div>
               <div className={scss.icons_box}>
-                <Image src={img2} alt="Адрес" />
+                <FaMapMarkerAlt className={scss.icon} />
                 <p>г.Бишкек, ул Орозбекова 6</p>
               </div>
               <div className={scss.icons_box}>
-                <Image src={img3} alt="График работы" />
+                <FaClock className={scss.icon} />
                 <p>График работы: 10:00-20:00</p>
               </div>
             </div>
@@ -125,19 +172,30 @@ ${data.message}`;
             </div>
 
             <div className={scss.socials}>
-              <Image src={inst_logo} alt="Instagram" />
-              <Image src={telegram_logo} alt="Telegram" />
-              <Image src={whatsapp_logo} alt="WhatsApp" />
-              <Image src={linkedin_logo} alt="LinkedIn" />
+              <a href="#" aria-label="Instagram">
+                <FiInstagram className={scss.socialIcon} />
+              </a>
+              <a href="#" aria-label="Telegram">
+                <SiTelegram className={scss.socialIcon} />
+              </a>
+              <a href="#" aria-label="WhatsApp">
+                <SiWhatsapp className={scss.socialIcon} />
+              </a>
+              <a href="#" aria-label="LinkedIn">
+                <SiLinkedin className={scss.socialIcon} />
+              </a>
             </div>
           </div>
 
-          {/* Правый блок с формой */}
+          {/* Правый блок с формой обратной связи */}
           <div className={scss.right}>
-            <form className={scss.form} onSubmit={handleSubmit(onSubmit)}>
+            <form
+              className={scss.form}
+              onSubmit={handleSubmit(handleFormSubmit)}
+            >
               <h3>Оставьте свой номер и наши специалисты свяжутся с вами</h3>
 
-              {/* Имя */}
+              {/* Поле для имени */}
               <div className={scss.inputGroup}>
                 <input
                   {...register("name", {
@@ -152,7 +210,7 @@ ${data.message}`;
                 )}
               </div>
 
-              {/* Email */}
+              {/* Поле для email */}
               <div className={scss.inputGroup}>
                 <input
                   {...register("email", {
@@ -171,7 +229,7 @@ ${data.message}`;
                 )}
               </div>
 
-              {/* Телефон */}
+              {/* Поле для телефона */}
               <div className={scss.inputGroup}>
                 <Controller
                   name="phone"
@@ -179,29 +237,34 @@ ${data.message}`;
                   rules={{
                     required: "Введите номер телефона.",
                     validate: (value) =>
-                      value && value.startsWith("+")
+                      /^\+996\d{9}$/.test(value)
                         ? true
-                        : "Номер должен начинаться с + и содержать код страны",
+                        : "Введите номер в формате +996 XXX XXX XXX",
                   }}
                   render={({ field }) => (
-                    <PhoneInput
-                      {...field}
-                      defaultCountry="KG"
-                      international
-                      withCountryCallingCode
-                      placeholder="Введите номер"
-                      className={`${scss.inputCustom} ${
-                        errors.phone ? scss.errorInput : ""
-                      }`}
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel"
+                      value={field.value ?? PHONE_PREFIX}
+                      onChange={(e) => {
+                        field.onChange(handlePhoneInputChange(e.target.value));
+                      }}
+                      onFocus={(e) => lockCaretPosition(e.currentTarget)}
+                      onClick={(e) => lockCaretPosition(e.currentTarget)}
+                      onKeyDown={handlePhoneKeyDown}
+                      placeholder="+996 ___ ___ ___"
+                      className={errors.phone ? scss.errorInput : ""}
                     />
                   )}
                 />
+
                 {errors.phone && (
                   <p className={scss.errorMsg}>{errors.phone.message}</p>
                 )}
               </div>
 
-              {/* Сообщение */}
+              {/* Поле для сообщения */}
               <div className={scss.inputGroup}>
                 <textarea
                   {...register("message", {
@@ -216,18 +279,21 @@ ${data.message}`;
               </div>
 
               <button type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Отправка..." : "Отправить"}
+                {isSubmitting ? "Отправка..." : "Отправить"}{" "}
+                <FiSend className={scss.sendIcon} />
               </button>
             </form>
           </div>
         </div>
       </div>
 
-      {/* Модальное окно */}
+      {/* Модальное окно подтверждения отправки */}
       {isModalOpen && (
         <div className={scss.modalOverlay}>
           <div className={scss.modal}>
-            <div className={scss.modalIcon}>✔</div>
+            <div className={scss.modalIcon}>
+              <FaCheck />
+            </div>
             <h2>Ваш запрос успешно отправлен.</h2>
             <p>Спасибо! Наши специалисты свяжутся с вами в ближайшее время.</p>
           </div>

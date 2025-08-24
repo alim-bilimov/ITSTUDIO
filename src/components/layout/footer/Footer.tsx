@@ -3,10 +3,8 @@
 import React from "react";
 import Image from "next/image";
 import logo_img from "../../images/logo_img.png";
-import inst_logo from "../../images/inst_img.svg";
-import telegram_logo from "../../images/telegram_logo.svg";
-import whatsapp_logo from "../../images/whatsapp_logo.svg";
-import linkedin_logo from "../../images/linkedin_logo.svg";
+import { FiInstagram, FiSend } from "react-icons/fi";
+import { SiTelegram, SiWhatsapp, SiLinkedin } from "react-icons/si";
 import scss from "./Footer.module.scss";
 
 const Footer: React.FC = () => {
@@ -26,28 +24,23 @@ const Footer: React.FC = () => {
             <p>Оставьте заявку и мы с вами свяжемся</p>
             <div className={scss.emailForm}>
               <input type="text" placeholder="Введите ваш email" />
-              <button>➜</button>
+              <button>
+                <FiSend className={scss.sendIcon} />
+              </button>
             </div>
             <div className={scss.socials}>
-              <Image src={inst_logo} width={37} height={37} alt="Instagram" />
-              <Image
-                src={telegram_logo}
-                width={37}
-                height={37}
-                alt="Telegram"
-              />
-              <Image
-                src={whatsapp_logo}
-                width={37}
-                height={37}
-                alt="WhatsApp"
-              />
-              <Image
-                src={linkedin_logo}
-                width={37}
-                height={37}
-                alt="LinkedIn"
-              />
+              <a href="#" aria-label="Instagram">
+                <FiInstagram className={scss.socialIcon} />
+              </a>
+              <a href="#" aria-label="Telegram">
+                <SiTelegram className={scss.socialIcon} />
+              </a>
+              <a href="#" aria-label="WhatsApp">
+                <SiWhatsapp className={scss.socialIcon} />
+              </a>
+              <a href="#" aria-label="LinkedIn">
+                <SiLinkedin className={scss.socialIcon} />
+              </a>
             </div>
           </div>
 

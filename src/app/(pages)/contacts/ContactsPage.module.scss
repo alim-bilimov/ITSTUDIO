@@ -46,11 +46,18 @@
       gap: 10px;
       margin-bottom: 12px;
 
+      .icon {
+        color: white;
+        font-size: 18px;
+        min-width: 18px;
+      }
+
       h3,
       p {
         color: white;
         font-size: 18px;
         font-weight: 500;
+        margin: 0;
       }
     }
   }
@@ -67,17 +74,17 @@
       background: transparent;
       color: white;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.2s ease;
 
       &:hover {
         background: rgba(255, 255, 255, 0.1);
       }
-    }
 
-    .active {
-      background: white;
-      color: black;
-      font-weight: 600;
+      &.active {
+        background: white;
+        color: black;
+        font-weight: 600;
+      }
     }
   }
 
@@ -85,6 +92,22 @@
     margin-top: 20px;
     display: flex;
     gap: 15px;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    .socialIcon {
+      color: white;
+      font-size: 24px;
+    }
   }
 
   .form {
@@ -110,25 +133,73 @@
       &::placeholder {
         color: rgba(255, 255, 255, 0.6);
       }
-    }
 
-    .errorInput {
-      border: 1px solid red !important;
+      &.errorInput {
+        border: 1px solid red;
+      }
     }
 
     .errorMsg {
       color: red;
       font-size: 13px;
-      // margin-top: -8px;
       margin-bottom: 6px;
     }
 
     .inputGroup {
       display: flex;
       flex-direction: column;
+
+      .phoneContainer {
+        width: 100%;
+      }
+
+      .phoneInput {
+        width: 100%;
+        height: 42px;
+        padding: 10px 10px 10px 48px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: transparent;
+        color: white;
+        font-size: 16px;
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.6);
+        }
+      }
+
+      .phoneButton {
+        border: none;
+        background: transparent;
+        color: white;
+
+        &:hover {
+          background-color: inherit;
+          border-color: inherit;
+          box-shadow: none;
+          cursor: text;
+        }
+      }
+
+      .phoneDropdown {
+        z-index: 9999;
+        max-height: 140px;
+        overflow-y: auto;
+        background: #111;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+
+        .country {
+          color: white;
+        }
+      }
     }
 
     button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       margin-top: 10px;
       padding: 12px;
       border-radius: 8px;
@@ -137,13 +208,23 @@
       color: white;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+      transition: background-color 0.2s ease;
 
       &:hover {
         background: #005bb5;
       }
+
+      &:disabled {
+        background: #555;
+        cursor: not-allowed;
+      }
+
+      .sendIcon {
+        font-size: 16px;
+      }
     }
   }
+
   .modalOverlay {
     position: fixed;
     top: 0;
@@ -182,12 +263,14 @@
   }
 
   .modalIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 42px;
     color: #007aff;
     margin-bottom: 12px;
   }
 
-  /* Анимации */
   @keyframes fadeIn {
     from {
       opacity: 0;
@@ -208,7 +291,19 @@
     }
   }
 
-  /* Адаптивность */
+  @media (max-width: 768px) {
+    padding: 40px 0;
+
+    .wrapper {
+      flex-direction: column;
+    }
+
+    .left,
+    .right {
+      min-width: auto;
+    }
+  }
+
   @media (max-width: 480px) {
     .modal {
       padding: 20px 15px;
@@ -224,6 +319,21 @@
 
     .modalIcon {
       font-size: 36px;
+    }
+
+    .contactBlock {
+      .icons_box {
+        h3,
+        p {
+          font-size: 16px;
+        }
+      }
+    }
+
+    .form {
+      h3 {
+        font-size: 15px;
+      }
     }
   }
 }

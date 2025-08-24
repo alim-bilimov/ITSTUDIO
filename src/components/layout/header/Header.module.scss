@@ -3,6 +3,7 @@
   inset: 0;
   background: black;
   z-index: 10;
+
   .content {
     position: relative;
     display: flex;
@@ -34,6 +35,11 @@
         position: relative;
         text-decoration: none;
         transition: color 0.3s ease;
+
+        // Стиль для иконки телефона
+        .phoneIcon {
+          font-size: 18px;
+        }
 
         &::before,
         &::after {
@@ -126,6 +132,7 @@
       }
 
       .menu {
+        padding-top: 15%;
         position: fixed;
         top: 0;
         left: 0;
@@ -164,6 +171,10 @@
         padding: 12px 20px;
         justify-content: center;
         align-items: center;
+
+        .phoneIcon {
+          font-size: 22px; // Увеличиваем иконку для мобильной версии
+        }
       }
     }
   }

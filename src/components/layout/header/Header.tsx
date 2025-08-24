@@ -3,16 +3,16 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { FaPhoneVolume } from "react-icons/fa6";
 import scss from "./Header.module.scss";
 import logo_img from "../../images/logo_img.png";
-import call_img from "../../images/Call_img.svg";
 
 const menuLinks = [
   { href: "/", label: "Главная" },
   { href: "/about", label: "О компании" },
   { href: "/services", label: "Услуги" },
   { href: "/projects", label: "Проекты" },
-  { href: "/contacts", label: "Контакты", icon: call_img },
+  { href: "/contacts", label: "Контакты", icon: true },
 ];
 
 export default function Header() {
@@ -71,14 +71,7 @@ export default function Header() {
                 className={scss.link}
                 onClick={handleLinkClick}
               >
-                {link.icon && (
-                  <Image
-                    src={link.icon}
-                    alt={link.label}
-                    width={30}
-                    height={30}
-                  />
-                )}
+                {link.icon && <FaPhoneVolume className={scss.phoneIcon} />}
                 {link.label}
               </Link>
             ))}
