@@ -1,6 +1,6 @@
 #our_projects {
   border-top: 2px solid #292929;
-  padding: 90px 0;
+  padding: 50px 0;
 
   .our_projects {
     h1 {
@@ -105,4 +105,30 @@
       }
     }
   }
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+    cursor: pointer;
+  }
+}
+
+:global(.swiper-pagination) {
+  display: flex;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+:global(.swiper-pagination-bullet) {
+  background-color: #877171;
+  width: 8px;
+  height: 8px;
+  margin: 0 5px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+:global(.swiper-pagination-bullet-active) {
+  background-color: #0e48cf !important;
 }

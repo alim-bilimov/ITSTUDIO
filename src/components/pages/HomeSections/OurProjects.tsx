@@ -1,7 +1,8 @@
+"use client";
 import React from "react";
 import scss from "./OurProjects.module.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
+import { Navigation, Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import Image from "next/image";
@@ -23,14 +24,18 @@ const OurProjects = () => (
         <h1 className={scss.title}>Наши последние проекты</h1>
 
         <Swiper
-          modules={[Navigation, Autoplay]}
+          modules={[Navigation, Autoplay, Pagination]}
           spaceBetween={30}
           slidesPerView={2.8}
           loop={true}
           speed={3000}
+          pagination={{
+            clickable: true,
+            el: `.${scss.pagination}`,
+          }}
           autoplay={{
             delay: 2000,
-            pauseOnMouseEnter: true,
+            // pauseOnMouseEnter: true,
             disableOnInteraction: false, // продолжает листать после ручного свайпа
           }}
           className={scss.cards}
@@ -64,6 +69,7 @@ const OurProjects = () => (
             </SwiperSlide>
           ))}
         </Swiper>
+        <div className={scss.pagination}></div>
       </div>
     </div>
   </section>

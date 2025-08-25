@@ -9,6 +9,10 @@ import scss from "./Team.module.scss";
 import Beks from "@/components/images/бекс.jpg";
 import Image from "next/image";
 import arrow_next from "@/components/images/arrow_next.svg";
+import { FaInstagram } from "react-icons/fa";
+import { FaLinkedin } from "react-icons/fa";
+import { FaExternalLinkAlt } from "react-icons/fa";
+import Link from "next/link";
 
 const Team = () => {
   const teamMembers = [
@@ -17,30 +21,45 @@ const Team = () => {
       image: Beks,
       position: "Фронт-ент разработчик",
       name: "Жумалиев Бексултан",
+      instagram: "https://www.instagram.com/maksat0vich02/",
+      linkedin: "https://www.linkedin.com/in/jumaliev-beksultan-a057a8293/",
+      portfolio: "https://maksatovich02.vercel.app/",
     },
     {
       id: 2,
       image: Beks,
       position: "Фронт-ент разработчик",
       name: "Жумалиев Бексултан",
+      instagram: "https://www.instagram.com/maksat0vich02/",
+      linkedin: "https://www.linkedin.com/in/jumaliev-beksultan-a057a8293/",
+      portfolio: "https://maksatovich02.vercel.app/",
     },
     {
       id: 3,
       image: Beks,
       position: "Фронт-ент разработчик",
       name: "Жумалиев Бексултан",
+      instagram: "https://www.instagram.com/maksat0vich02/",
+      linkedin: "https://www.linkedin.com/in/jumaliev-beksultan-a057a8293/",
+      portfolio: "https://maksatovich02.vercel.app/",
     },
     {
       id: 4,
       image: Beks,
       position: "Фронт-ент разработчик",
       name: "Жумалиев Бексултан",
+      instagram: "https://www.instagram.com/maksat0vich02/",
+      linkedin: "https://www.linkedin.com/in/jumaliev-beksultan-a057a8293/",
+      portfolio: "https://maksatovich02.vercel.app/",
     },
     {
       id: 5,
       image: Beks,
       position: "Фронт-ент разработчик",
       name: "Жумалиев Бексултан",
+      instagram: "https://www.instagram.com/maksat0vich02/",
+      linkedin: "https://www.linkedin.com/in/jumaliev-beksultan-a057a8293/",
+      portfolio: "https://maksatovich02.vercel.app/",
     },
   ];
 
@@ -80,6 +99,34 @@ const Team = () => {
                   <div className={scss.member_info}>
                     <h3 className={scss.member_name}>{member.name}</h3>
                     <p className={scss.member_position}>{member.position}</p>
+                    <div className={scss.socials}>
+                      <Link
+                        className={scss.span}
+                        href={member.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <FaInstagram className={scss.icon} />
+                      </Link>
+
+                      <Link
+                        className={scss.span}
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <FaLinkedin className={scss.icon} />
+                      </Link>
+
+                      <Link
+                        className={scss.span}
+                        href={member.portfolio}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <FaExternalLinkAlt className={scss.icon_link} />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </SwiperSlide>
