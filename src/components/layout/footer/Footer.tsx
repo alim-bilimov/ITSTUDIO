@@ -27,8 +27,8 @@ const Footer: React.FC = () => {
             <Image
               className={scss.logo}
               src={logo_img}
-              width={100}
-              height={100}
+              width={130}
+              height={40}
               alt="Logo"
               priority
             />
