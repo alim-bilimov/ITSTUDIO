@@ -4,6 +4,7 @@ import OurProjects from "./HomeSections/OurProjects";
 import Hero from "./HomeSections/Hero";
 import OurService from "./HomeSections/OurService";
 import WhyUs from "./HomeSections/WhyUs";
+import FAQ from "./HomeSections/FAQ";
 
 export const HomePage = () => {
   return (
@@ -12,6 +13,7 @@ export const HomePage = () => {
       <OurService />
       <WhyUs />
       <OurProjects />
+      <FAQ/>
     </div>
   );
 };
