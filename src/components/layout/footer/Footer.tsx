@@ -5,7 +5,18 @@ import Image from "next/image";
 import logo_img from "../../images/logo_img.png";
 import { FiInstagram, FiSend } from "react-icons/fi";
 import { SiTelegram, SiWhatsapp, SiLinkedin } from "react-icons/si";
+import Link from "next/link";
+
 import scss from "./Footer.module.scss";
+
+const menuLinks = [
+  { href: "/", label: "Главная" },
+  { href: "/about", label: "О компании" },
+  { href: "/services", label: "Услуги" },
+  { href: "/projects", label: "Проекты" },
+  { href: "/confidentiality", label: "Политика конфиденциальности" },
+  { href: "/contacts", label: "Контакты", icon: true },
+];
 
 const Footer: React.FC = () => {
   return (
@@ -16,8 +27,8 @@ const Footer: React.FC = () => {
             <Image
               className={scss.logo}
               src={logo_img}
-              width={130}
-              height={130}
+              width={100}
+              height={100}
               alt="Logo"
               priority
             />
@@ -47,10 +58,15 @@ const Footer: React.FC = () => {
           <div className={scss.right}>
             <div>
               <h3>Пункты меню</h3>
-              <a href="#">Главная</a>
+              {menuLinks.map(({ href, label }) => (
+                <Link key={href} href={href}>
+                  {label}
+                </Link>
+              ))}
+              {/* <a href="#">Главная</a>
               <a href="#">О компании</a>
               <a href="#">Услуги</a>
-              <a href="#">Проекты</a>
+              <a href="#">Проекты</a> */}
             </div>
             <div>
               <h3>Контакты</h3>

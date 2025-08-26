@@ -23,7 +23,6 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/react-phone-number-input": "^3.1.37",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

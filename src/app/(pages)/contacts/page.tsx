@@ -6,7 +6,7 @@ import scss from "./ContactsPage.module.scss";
 import DGisMap from "../../../components/map/DGisMap";
 import axios from "axios";
 // Импорт иконок из react-icons
-import { FaMapMarkerAlt, FaEnvelope, FaClock, FaCheck } from "react-icons/fa";
+import { FaMapMarkerAlt, FaClock, FaCheck } from "react-icons/fa";
 import { FiInstagram, FiSend } from "react-icons/fi";
 import { SiTelegram, SiWhatsapp, SiLinkedin } from "react-icons/si";
 

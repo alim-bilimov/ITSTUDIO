@@ -165,7 +165,6 @@ export default function Header() {
               </Link>
             ))}
 
-            {/* Кнопка "Заказать звонок" - только для мобильных */}
             {isMobile && (
               <button
                 className={scss.menu_btn}
@@ -178,7 +177,6 @@ export default function Header() {
               </button>
             )}
 
-            {/* Футер для мобильной версии */}
             {isMobile && (
               <div className={scss.mobile_footer}>
                 <hr className={scss.divider} />
