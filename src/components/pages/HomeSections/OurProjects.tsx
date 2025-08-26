@@ -28,7 +28,7 @@ const OurProjects = () => (
           spaceBetween={30}
           slidesPerView={2.8}
           loop={true}
-          speed={3000}
+          speed={1000}
           pagination={{
             clickable: true,
             el: `.${scss.pagination}`,

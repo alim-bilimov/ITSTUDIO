@@ -1,6 +1,13 @@
 #our_service {
   padding: 0 0 50px 0;
   border-bottom: #292929 2px solid;
+  background: radial-gradient(
+    circle at bottom,
+    /* круглый градиент снизу */ #0a0f2c 0%,
+    /* центр градиента (синий) */ #000 65% /* плавный переход в чёрный */
+  );
+  color: #fff;
+  padding: 80px 0;
 
   .title {
     color: white;
