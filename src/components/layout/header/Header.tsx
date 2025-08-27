@@ -7,6 +7,7 @@ import { FaPhoneVolume, FaCheck } from "react-icons/fa6";
 import { FiSend } from "react-icons/fi";
 import { SubmitHandler, useForm, Controller } from "react-hook-form";
 import axios from "axios";
+import { usePathname } from "next/navigation"; // ✅ добавлено
 import scss from "./Header.module.scss";
 import logo_img from "../../images/logo_img.png";
 
@@ -31,6 +32,8 @@ export default function Header() {
   const [modal, setModal] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+
+  const pathname = usePathname(); // ✅ для активной ссылки
 
   const TOKEN = process.env.NEXT_PUBLIC_TG_BOT_TOKEN;
   const CHAT_ID = process.env.NEXT_PUBLIC_TG_CHAT_ID;
@@ -153,17 +156,20 @@ export default function Header() {
 
           {/* Menu */}
           <nav className={`${scss.menu} ${isOpen ? scss.menuActive : ""}`}>
-            {menuLinks.map(({ href, label, icon }) => (
-              <Link
-                key={href}
-                href={href}
-                className={scss.link}
-                onClick={() => setIsOpen(false)}
-              >
-                {icon && <FaPhoneVolume className={scss.phoneIcon} />}
-                {label}
-              </Link>
-            ))}
+            {menuLinks.map(({ href, label, icon }) => {
+              const isActive = pathname === href; // ✅ проверка активной ссылки
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`${scss.link} ${isActive ? scss.active : ""}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {icon && <FaPhoneVolume className={scss.phoneIcon} />}
+                  {label}
+                </Link>
+              );
+            })}
 
             {isMobile && (
               <button
@@ -200,6 +206,7 @@ export default function Header() {
         </div>
       </div>
 
+      {/* Модалки оставляем как есть */}
       {modal && (
         <div className={scss.modalOverlay} onClick={() => setModal(false)}>
           <div className={scss.modal} onClick={(e) => e.stopPropagation()}>
