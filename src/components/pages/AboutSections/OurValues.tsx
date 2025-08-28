@@ -1,9 +1,8 @@
 "use client";
 import React from "react";
 import scss from "./OurValues.module.scss";
-import Image from "next/image";
 import underline from "@/components/images/underline (1).svg";
-import background_fon from "@/components/images/backgroud_value.svg";
+import Image from "next/image";
 import { FaHandHoldingHeart, FaLightbulb } from "react-icons/fa";
 import { FaRankingStar, FaWandMagicSparkles } from "react-icons/fa6";
 
@@ -42,24 +41,13 @@ const OurValues = () => {
   return (
     <div className={scss.our_value}>
       <div className="container">
-        <center>
-          <h1>Наши ценности</h1>
-        </center>
+        <h1>Наши ценности</h1>
         <div className={scss.our_blocks_values}>
           {data.map((item) => (
             <div key={item.id} className={scss.our_block_value}>
               <div className={scss.circle}>
                 <span className={scss.icons}>{item.icon}</span>
               </div>
-              <Image
-                src={background_fon}
-                alt="Фон карточки"
-                fill
-                className={scss.fon}
-                style={{ objectFit: "cover", zIndex: 0 }}
-                priority
-              />
-              <div className={scss.overlay}></div>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
             </div>
@@ -67,9 +55,9 @@ const OurValues = () => {
         </div>
       </div>
       <Image
-        style={{ width: "100%", height: "70px", margin: "30px 0 0 0" }}
+        style={{ width: "100%", height: "80px" }}
         src={underline}
-        alt=""
+        alt="underline"
       />
     </div>
   );
