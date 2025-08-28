@@ -11,8 +11,8 @@ export const HomePage = () => {
     <div>
       <Hero />
       <OurService />
-      <WhyUs />
-      <OurProjects />
+      {/* <WhyUs />
+      <OurProjects /> */}
       <FAQ/>
     </div>
   );
