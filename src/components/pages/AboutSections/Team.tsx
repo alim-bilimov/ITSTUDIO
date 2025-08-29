@@ -70,7 +70,7 @@ const Team = () => {
           <h2 className={scss.section_title}>НАША КОМАНДА</h2>
           <Swiper
             modules={[Navigation, Pagination]}
-            spaceBetween={30}
+            spaceBetween={15}
             slidesPerView={1}
             loop={true}
             speed={900}
@@ -80,6 +80,27 @@ const Team = () => {
             }}
             pagination={{ clickable: true, el: `.${scss.pagination}` }}
             breakpoints={{
+                300: {
+                slidesPerView: 1.2,
+              },
+              320: {
+                slidesPerView: 1.2,
+              },
+              380: {
+                slidesPerView: 1.5,
+              },
+              440: {
+                slidesPerView: 1.7,
+              },
+              540: {
+                slidesPerView: 2.2,
+              },
+              640: {
+                slidesPerView: 2.5,
+              },
+              768: {
+                slidesPerView: 3,
+              },
               1024: {
                 slidesPerView: 4,
               },

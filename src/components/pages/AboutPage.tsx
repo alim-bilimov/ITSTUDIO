@@ -6,7 +6,7 @@ const AboutPage = () => {
     <div>
       <About />
       <OurValues />
-      <Team />
+       <Team />
     </div>
   );
 };

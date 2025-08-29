@@ -57,6 +57,7 @@ const OurValues = () => {
       <Image
         style={{ width: "100%", height: "80px" }}
         src={underline}
+        className={scss.underline}
         alt="underline"
       />
     </div>
