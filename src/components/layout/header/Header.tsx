@@ -32,6 +32,8 @@ export default function Header() {
   const [modal, setModal] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [showHeader, setShowHeader] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
 
   const pathname = usePathname(); // ✅ для активной ссылки
 
@@ -129,8 +131,22 @@ export default function Header() {
     return () => clearTimeout(timer);
   }, [isModalOpen]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      setShowHeader(!(currentScrollY > lastScrollY && currentScrollY > 100));
+      setLastScrollY(currentScrollY);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
   return (
-    <header className={`${scss.Header} ${isVisible ? scss.visible : ""}`}>
+    <header
+      className={`${scss.Header} ${isVisible ? scss.visible : ""} ${
+        !showHeader ? scss.hiddenHeader : ""
+      }`}
+    >
       <div className="container">
         <div className={scss.content}>
           <Link href="/" className={scss.logo} onClick={() => setIsOpen(false)}>

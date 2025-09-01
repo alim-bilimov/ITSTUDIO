@@ -9,6 +9,9 @@
       font-weight: 600;
       display: inline-block;
       width: 100%;
+      @media (max-width: 428px) {
+        font-size: 28px;
+      }
     }
     .faq_center {
       display: flex;
@@ -46,6 +49,10 @@
           color: white;
           font-size: 20px;
           font-weight: 500;
+
+          @media (max-width: 428px) {
+            font-size: 15px;
+          }
         }
       }
 
@@ -67,6 +74,9 @@
             font-weight: 400;
             line-height: 24px;
             list-style: none;
+            @media (max-width: 428px) {
+              font-size: 13px;
+            }
           }
         }
 

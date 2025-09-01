@@ -4,6 +4,7 @@
   background: black;
   z-index: 1000000;
   border-bottom: solid 1px white;
+  transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
 
   .content {
     position: relative;
@@ -375,4 +376,11 @@
       opacity: 1;
     }
   }
+}
+
+.hiddenHeader {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  background-color: rgba(0, 0, 0, 0.9);
 }
