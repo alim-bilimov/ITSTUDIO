@@ -3,11 +3,11 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FaPhoneVolume, FaCheck } from "react-icons/fa6";
+import { FaPhoneVolume, FaCheck, FaXmark, FaBars } from "react-icons/fa6";
 import { FiSend } from "react-icons/fi";
 import { SubmitHandler, useForm, Controller } from "react-hook-form";
 import axios from "axios";
-import { usePathname } from "next/navigation"; // ✅ добавлено
+import { usePathname } from "next/navigation";
 import scss from "./Header.module.scss";
 import logo_img from "../../images/logo_img.png";
 
@@ -29,34 +29,55 @@ const menuLinks = [
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [modal, setModal] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalType, setModalType] = useState<"form" | "success" | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [showHeader, setShowHeader] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
 
-  const pathname = usePathname(); // ✅ для активной ссылки
+  const pathname = usePathname();
 
   const TOKEN = process.env.NEXT_PUBLIC_TG_BOT_TOKEN;
   const CHAT_ID = process.env.NEXT_PUBLIC_TG_CHAT_ID;
 
+  // Scroll + mobile resize
   useEffect(() => {
-    const handleScroll = () => setIsVisible(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      setIsVisible(window.scrollY > 50);
+      const currentScrollY = window.scrollY;
+      setShowHeader(!(currentScrollY > lastScrollY && currentScrollY > 100));
+      setLastScrollY(currentScrollY);
+    };
 
-    const checkMobile = () => setIsMobile(window.innerWidth <= 770);
+    const checkMobile = () => {
+      const mobile = window.innerWidth <= 1024;
+      setIsMobile(mobile);
+      if (!mobile) setIsOpen(false);
+    };
+
     checkMobile();
     window.addEventListener("resize", checkMobile);
+    window.addEventListener("scroll", handleScroll);
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", checkMobile);
+      window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [lastScrollY]);
 
+  // Блокировка body при открытом меню/модалке
   useEffect(() => {
-    document.body.style.overflow = isOpen || modal ? "hidden" : "auto";
-  }, [isOpen, modal]);
+    const lock = isOpen || modalType !== null;
+    document.body.style.overflow = lock ? "hidden" : "auto";
+    document.body.style.touchAction = lock ? "none" : "auto";
+  }, [isOpen, modalType]);
+
+  // Закрытие success-модалки через 3 сек
+  useEffect(() => {
+    if (modalType === "success") {
+      const timer = setTimeout(() => setModalType(null), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [modalType]);
 
   const {
     register,
@@ -85,13 +106,13 @@ export default function Header() {
       });
 
       reset({ name: "", phone: PHONE_PREFIX });
-      setModal(false);
-      setIsModalOpen(true);
+      setModalType("success");
     } catch (error) {
       console.error("Ошибка отправки в Telegram:", error);
     }
   };
 
+  // Input helpers
   const handlePhoneInputChange = (value: string): string => {
     let digits = value.replace(/\D/g, "");
     if (digits.startsWith("996")) digits = digits.slice(3);
@@ -125,22 +146,6 @@ export default function Header() {
     }
   };
 
-  useEffect(() => {
-    if (!isModalOpen) return;
-    const timer = setTimeout(() => setIsModalOpen(false), 3000);
-    return () => clearTimeout(timer);
-  }, [isModalOpen]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setShowHeader(!(currentScrollY > lastScrollY && currentScrollY > 100));
-      setLastScrollY(currentScrollY);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
-
   return (
     <header
       className={`${scss.Header} ${isVisible ? scss.visible : ""} ${
@@ -158,46 +163,47 @@ export default function Header() {
             />
           </Link>
 
+          {/* Бургер */}
           <button
             type="button"
-            className={`${scss.burger} ${isOpen ? scss.burgerActive : ""}`}
+            className={scss.burger}
             onClick={() => setIsOpen(!isOpen)}
             aria-expanded={isOpen}
             aria-label={isOpen ? "Закрыть меню" : "Открыть меню"}
           >
-            <span />
-            <span />
-            <span />
+            {isOpen ? <FaXmark /> : <FaBars />}
           </button>
 
           {/* Menu */}
           <nav className={`${scss.menu} ${isOpen ? scss.menuActive : ""}`}>
-            {menuLinks.map(({ href, label, icon }) => {
-              const isActive = pathname === href; // ✅ проверка активной ссылки
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  className={`${scss.link} ${isActive ? scss.active : ""}`}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {icon && <FaPhoneVolume className={scss.phoneIcon} />}
-                  {label}
-                </Link>
-              );
-            })}
+            <div className={scss.menu_content}>
+              {menuLinks.map(({ href, label, icon }) => {
+                const isActive = pathname === href;
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    className={`${scss.link} ${isActive ? scss.active : ""}`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {icon && <FaPhoneVolume className={scss.phoneIcon} />}
+                    {label}
+                  </Link>
+                );
+              })}
 
-            {isMobile && (
-              <button
-                className={scss.menu_btn}
-                onClick={() => {
-                  setIsOpen(false);
-                  setModal(true);
-                }}
-              >
-                Заказать звонок
-              </button>
-            )}
+              {isMobile && (
+                <button
+                  className={scss.menu_btn}
+                  onClick={() => {
+                    setIsOpen(false);
+                    setModalType("form");
+                  }}
+                >
+                  Заказать звонок
+                </button>
+              )}
+            </div>
 
             {isMobile && (
               <div className={scss.mobile_footer}>
@@ -216,18 +222,21 @@ export default function Header() {
             )}
           </nav>
 
-          <button className={scss.header_btn} onClick={() => setModal(true)}>
+          <button
+            className={scss.header_btn}
+            onClick={() => setModalType("form")}
+          >
             Связаться с нами
           </button>
         </div>
       </div>
 
-      {/* Модалки оставляем как есть */}
-      {modal && (
-        <div className={scss.modalOverlay} onClick={() => setModal(false)}>
+      {/* Модалки */}
+      {modalType === "form" && (
+        <div className={scss.modalOverlay} onClick={() => setModalType(null)}>
           <div className={scss.modal} onClick={(e) => e.stopPropagation()}>
-            <button className={scss.close} onClick={() => setModal(false)}>
-              ✕
+            <button className={scss.close} onClick={() => setModalType(null)}>
+              <FaXmark />
             </button>
             <div className={scss.modalIcon}>📞</div>
             <h2>Заказать звонок</h2>
@@ -290,7 +299,7 @@ export default function Header() {
         </div>
       )}
 
-      {isModalOpen && (
+      {modalType === "success" && (
         <div className={scss.modalOverlay}>
           <div className={scss.modal}>
             <div className={scss.modalIcon}>

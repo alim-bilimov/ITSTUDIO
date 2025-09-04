@@ -6,24 +6,49 @@
   border-bottom: solid 1px white;
   transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
 
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
   .content {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    min-height: 90px;
 
+    /* ЛОГО */
     .logo {
       .logo_img {
         width: 200px;
         height: 90px;
         object-fit: cover;
+
+        @media (max-width: 1024px) {
+          width: 150px;
+          height: 70px;
+        }
+
+        @media (max-width: 480px) {
+          width: 120px;
+          height: 60px;
+        }
       }
     }
 
+    /* ДЕСКТОП МЕНЮ */
     .menu {
       display: flex;
       align-items: center;
       gap: 20px;
+
+      .menu_content {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
 
       .link {
         display: flex;
@@ -74,6 +99,7 @@
       }
     }
 
+    /* КНОПКА "Связаться" */
     .header_btn {
       color: #fff;
       font-size: 20px;
@@ -83,55 +109,48 @@
       height: 48px;
       cursor: pointer;
       border-radius: 44px;
-      background: linear-gradient(
-        161.45deg,
-        rgba(10, 52, 149, 1),
-        rgba(18, 88, 251, 1) 100%
-      );
+      background: linear-gradient(161.45deg, #0a3495, #1258fb 100%);
       border: none;
+
+      @media (max-width: 1024px) {
+        display: none;
+      }
     }
 
+    /* БУРГЕР */
     .burger {
       display: none;
       background: transparent;
       border: none;
-      padding: 0;
-      width: 28px;
-      height: 20px;
-      flex-direction: column;
-      justify-content: space-between;
       cursor: pointer;
-      z-index: 101;
+      color: white;
+      font-size: 28px;
+      z-index: 1000001;
 
-      span {
-        display: block;
-        height: 3px;
-        border-radius: 2px;
-        background: #fff;
-        transition: transform 0.3s ease, opacity 0.3s ease;
+      @media (max-width: 1024px) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
     }
 
+    /* БУРГЕР -> КРЕСТИК */
     .burgerActive {
       span:nth-child(1) {
-        transform: rotate(45deg) translateY(6px);
+        transform: rotate(45deg) translate(6px, 6px);
       }
       span:nth-child(2) {
         opacity: 0;
         transform: translateX(-10px);
       }
       span:nth-child(3) {
-        transform: rotate(-45deg) translateY(-6px);
+        transform: rotate(-45deg) translate(6px, -6px);
       }
     }
 
+    /* МОБИЛЬНОЕ МЕНЮ */
     @media (max-width: 1024px) {
-      .burger {
-        display: flex;
-      }
-
       .menu {
-        padding-top: 15%;
         position: fixed;
         top: 0;
         left: 0;
@@ -141,27 +160,51 @@
         justify-content: flex-start;
         align-items: center;
         gap: 24px;
-        background: rgba(0, 0, 0, 0.95);
-        backdrop-filter: blur(6px);
+        background: rgba(0, 0, 0, 0.98);
+        backdrop-filter: blur(10px);
         opacity: 0;
         pointer-events: none;
-        transform: translateY(-100px);
-        transition: transform 0.35s ease, opacity 0.35s ease;
-        z-index: 100;
+        transform: translateX(-100%);
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        z-index: 1000000;
+        padding: 80px 20px 40px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+
+        .menu_content {
+          flex-direction: column;
+          width: 100%;
+          max-width: 400px;
+          margin: 0 auto;
+          flex: 1;
+        }
+
+        .link {
+          font-size: 18px;
+          padding: 15px 25px;
+          width: 100%;
+          text-align: center;
+          justify-content: center;
+
+          .phoneIcon {
+            font-size: 20px;
+          }
+        }
 
         .menu_btn {
           color: #fff;
           font-size: 18px;
           font-weight: 500;
           text-align: center;
-          width: 220px;
+          width: 100%;
+          max-width: 280px;
           height: 58px;
           cursor: pointer;
           border-radius: 10px;
           background: transparent;
           border: 1px solid #fff;
           transition: all 0.3s ease;
-          margin-top: 10px;
+          margin-top: 20px;
 
           &:hover {
             background: linear-gradient(161.45deg, #0a3495, #1258fb);
@@ -175,8 +218,10 @@
           align-items: center;
           gap: 10px;
           width: 100%;
-          position: relative;
-          z-index: 101;
+          max-width: 400px;
+          margin: 20px auto 0;
+          padding-top: 20px;
+          margin-top: auto;
 
           .divider {
             width: 100%;
@@ -192,10 +237,6 @@
             text-decoration: none;
             transition: color 0.3s ease;
             text-align: center;
-
-            &:hover {
-              color: #1e5fff;
-            }
           }
 
           .copyright {
@@ -210,31 +251,74 @@
       .menuActive {
         opacity: 1;
         pointer-events: auto;
-        transform: translateY(0);
+        transform: translateX(0);
       }
+    }
 
-      .header_btn {
-        display: none;
-      }
+    /* СУПЕР МАЛЕНЬКИЕ ЭКРАНЫ */
+    @media (max-width: 480px) {
+      min-height: 70px;
 
-      .logo .logo_img {
-        width: 120px;
-        height: auto;
-      }
+      .menu {
+        padding: 70px 15px 30px;
 
-      .menu .link {
-        font-size: 22px;
-        padding: 12px 20px;
-        justify-content: center;
-        align-items: center;
+        .link {
+          font-size: 16px;
+          padding: 12px 20px;
+        }
 
-        .phoneIcon {
-          font-size: 22px;
+        .menu_btn {
+          height: 50px;
+          font-size: 16px;
+        }
+
+        .mobile_footer {
+          .confidentiality {
+            font-size: 12px;
+          }
+
+          .copyright {
+            font-size: 11px;
+          }
         }
       }
     }
   }
 
+  /* КНОПКА ЗАКРЫТИЯ */
+  .close_menu {
+    display: none;
+
+    @media (max-width: 1024px) {
+      display: flex;
+      position: fixed;
+      top: 25px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1000002;
+      padding: 5px;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s ease, transform 0.3s ease;
+
+      &:hover {
+        color: #1e5fff;
+        transform: rotate(90deg);
+      }
+    }
+
+    @media (max-width: 480px) {
+      top: 20px;
+      right: 15px;
+      font-size: 20px;
+    }
+  }
+
+  /* OVERLAY ДЛЯ МОДАЛКИ */
   .modalOverlay {
     position: fixed;
     inset: 0;
@@ -242,16 +326,18 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 999;
+    z-index: 1000002;
     animation: fadeIn 0.3s ease forwards;
+    padding: 20px;
   }
 
+  /* МОДАЛКА */
   .modal {
     background: #111;
     padding: 30px 20px;
     border-radius: 16px;
     max-width: 420px;
-    width: 90%;
+    width: 100%;
     text-align: center;
     color: white;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
@@ -289,8 +375,10 @@
     color: white;
     font-size: 20px;
     cursor: pointer;
+    z-index: 1;
   }
 
+  /* ФОРМА */
   .form {
     display: flex;
     flex-direction: column;
@@ -303,11 +391,12 @@
     }
 
     input {
-      padding: 10px;
+      padding: 12px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: transparent;
       color: white;
+      font-size: 16px;
 
       &::placeholder {
         color: rgba(255, 255, 255, 0.6);
@@ -341,6 +430,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.2s ease;
+      font-size: 16px;
 
       &:hover {
         background: #005bb5;
@@ -357,6 +447,7 @@
     }
   }
 
+  /* АНИМАЦИИ */
   @keyframes fadeIn {
     from {
       opacity: 0;
@@ -374,6 +465,32 @@
     to {
       transform: scale(1);
       opacity: 1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .modal {
+      padding: 25px 15px;
+
+      h2 {
+        font-size: 16px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+
+    .form {
+      input {
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      button {
+        padding: 10px;
+        font-size: 14px;
+      }
     }
   }
 }
