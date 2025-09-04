@@ -6,7 +6,7 @@
     margin-bottom: 40px;
     text-align: center;
     font-weight: 600;
-    font-size: clamp(24px, 4vw, 36px);
+    font-size: clamp(22px, 4vw, 36px);
   }
 
   .wrapper {
@@ -18,7 +18,7 @@
   .left,
   .right {
     flex: 1;
-    min-width: 320px;
+    min-width: 280px; // уменьшил для маленьких экранов
     background: rgba(14, 14, 14, 1);
     border-radius: 20px;
     padding: 20px;
@@ -69,13 +69,15 @@
     gap: 12px;
 
     button {
-      padding: 8px 16px;
+      flex: 1; // кнопки растягиваются равномерно
+      padding: 8px 12px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: transparent;
       color: white;
       cursor: pointer;
       transition: all 0.2s ease;
+      font-size: 14px;
 
       &:hover {
         background: rgba(255, 255, 255, 0.1);
@@ -93,6 +95,7 @@
     margin-top: 20px;
     display: flex;
     gap: 15px;
+    flex-wrap: wrap;
 
     a {
       display: flex;
@@ -130,6 +133,7 @@
       background: transparent;
       color: white;
       resize: none;
+      font-size: 15px;
 
       &::placeholder {
         color: rgba(255, 255, 255, 0.6);
@@ -149,51 +153,6 @@
     .inputGroup {
       display: flex;
       flex-direction: column;
-
-      .phoneContainer {
-        width: 100%;
-      }
-
-      .phoneInput {
-        width: 100%;
-        height: 42px;
-        padding: 10px 10px 10px 48px;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        background: transparent;
-        color: white;
-        font-size: 16px;
-
-        &::placeholder {
-          color: rgba(255, 255, 255, 0.6);
-        }
-      }
-
-      .phoneButton {
-        border: none;
-        background: transparent;
-        color: white;
-
-        &:hover {
-          background-color: inherit;
-          border-color: inherit;
-          box-shadow: none;
-          cursor: text;
-        }
-      }
-
-      .phoneDropdown {
-        z-index: 9999;
-        max-height: 140px;
-        overflow-y: auto;
-        background: #111;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-
-        .country {
-          color: white;
-        }
-      }
     }
 
     button {
@@ -210,6 +169,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.2s ease;
+      font-size: 15px;
 
       &:hover {
         background: #005bb5;
@@ -242,7 +202,7 @@
 
   .modal {
     background: #111;
-    padding: 30px 20px;
+    padding: 24px 16px;
     border-radius: 16px;
     max-width: 420px;
     width: 90%;
@@ -292,22 +252,71 @@
     }
   }
 
+  // --- планшеты ---
   @media (max-width: 768px) {
-    padding: 40px 0;
+    padding: 30px 0;
 
     .wrapper {
       flex-direction: column;
+      gap: 30px;
     }
 
     .left,
     .right {
-      min-width: auto;
+      width: 100%;
+      min-width: unset;
+      padding: 16px;
     }
   }
 
+  // --- телефоны ---
   @media (max-width: 480px) {
+    padding: 20px 0;
+
+    .title {
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+
+    .contactBlock {
+      .icons_box {
+        gap: 8px;
+        h3,
+        p {
+          font-size: 14px;
+        }
+      }
+    }
+
+    .socials {
+      justify-content: center;
+      gap: 12px;
+
+      .socialIcon {
+        font-size: 20px;
+      }
+    }
+
+    .form {
+      h3 {
+        font-size: 14px;
+        text-align: center;
+      }
+
+      input,
+      textarea {
+        font-size: 14px;
+        padding: 8px;
+      }
+
+      button {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+
     .modal {
-      padding: 20px 15px;
+      padding: 18px 12px;
 
       h2 {
         font-size: 16px;
@@ -319,22 +328,7 @@
     }
 
     .modalIcon {
-      font-size: 36px;
-    }
-
-    .contactBlock {
-      .icons_box {
-        h3,
-        p {
-          font-size: 16px;
-        }
-      }
-    }
-
-    .form {
-      h3 {
-        font-size: 15px;
-      }
+      font-size: 32px;
     }
   }
 }
