@@ -1,21 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.scss";
 import LayoutClient from "./layout.client";
 import Layout from "@/components/layout/LayoutPage";
 import { Inter } from "next/font/google";
 
 export const metadata: Metadata = {
-  title: "AityGraft Studio",
+  title: "AityCraft Studio",
   description:
     "AityCraft Studio помогает бизнесу расти: разработка сайтов, дизайн, автоматизация и IT-поддержка в Кыргызстане и по всему миру.",
   icons: {
     icon: "/favicon.png",
   },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 1,
-  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 const inter = Inter({
@@ -32,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body className={`${inter.className}`}>
+      <body className={inter.className}>
         <LayoutClient>
           <Layout>{children}</Layout>
         </LayoutClient>

@@ -1,10 +1,10 @@
 "use client";
 import React from "react";
-import OurProjects from "./HomeSections/OurProjects";
-import Hero from "./HomeSections/Hero";
-import OurService from "./HomeSections/OurService";
-import WhyUs from "./HomeSections/WhyUs";
-import FAQ from "./HomeSections/FAQ";
+import OurProjects from "./homeSections/OurProjects";
+import Hero from "./homeSections/Hero";
+import OurService from "./homeSections/OurService";
+import WhyUs from "./homeSections/WhyUs";
+import FAQ from "./homeSections/FAQ";
 
 export const HomePage = () => {
   return (
