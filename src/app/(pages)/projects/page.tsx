@@ -1,7 +1,13 @@
+import scss from "./ProjectsPage.module.scss";
+
 export default function ProjectsPage() {
   return (
-    <div>
-      <h1>Projects</h1>
+    <div className={scss.ProjectsPage}>
+      <div className="container">
+        <div className={scss.content}>
+          <h1>Наши проекты</h1>
+        </div>
+      </div>
     </div>
   );
 }
@@ -138,17 +144,3 @@ export default function ProjectsPage() {
 // };
 
 // export default Hero;
-
-// import scss from "./ProjectsPage.module.scss";
-
-// export default function ProjectsPage() {
-//   return (
-//     <div className={scss.ProjectsPage}>
-//       <div className="container">
-//         <div className={scss.content}>
-//           <h1>Наши проекты</h1>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
